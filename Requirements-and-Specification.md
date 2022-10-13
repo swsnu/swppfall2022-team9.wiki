@@ -46,7 +46,7 @@ Defining some terminologies used in the user story:
 ## ****User Story****
 
 ### Authentication
-- **Feature**: Sign up manually - `POST`
+- **Feature**: Sign up manually - `POST` - `<Sprint2>`
     - Actor: 
         - (Not registered) User
     - Precondition: 
@@ -65,7 +65,7 @@ Defining some terminologies used in the user story:
         - When the user does not verify the email and tries to login, display an error message with "You have not yet verified your email address."
 
 
-- **Feature**: Sign up with invitation - `POST`
+- **Feature**: Sign up with invitation - `POST` - `<Sprint4>`
     - Actor:
         - (Not registered) User
     - Precondition:
@@ -86,7 +86,7 @@ Defining some terminologies used in the user story:
         - When the user does not verify the email and tries to login, display an error message with "You have not yet verified your email address."
         - When the user who invited the user has maximum number of connections, alert the user "The user has reached maximum number of connections"
 
-- **Feature**: Login - `POST`
+- **Feature**: Login - `POST` - `<Sprint2>`
     - Actor:
         - (Logged out) User
     - Precondition:
@@ -109,7 +109,7 @@ Defining some terminologies used in the user story:
             - be redirected to the "Create Profile" page (if not created the user profile yet)
         - When the user clicks somewhere other than the login tab, nothing happens
 
-- **Feature**: Find Forgotten Email or Password - `GET`
+- **Feature**: Find Forgotten Email or Password - `GET` - `<Sprint4>`
     - Actor:
         - (Logged out) User
     - Precondition:
@@ -131,7 +131,7 @@ Defining some terminologies used in the user story:
         - When the user clicks on the "Find ID" or "Find Password" button, respectively,
         - Then the user should either see the ID(email) or receive an email containing the temporary password, respectively.
 
-- **Feature**: Reset Password - `POST`
+- **Feature**: Reset Password - `POST` - `<Sprint4>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -153,7 +153,7 @@ Defining some terminologies used in the user story:
         - Then the password is updated and the user is redirected to the main page
 
 ### Profile
-- **Feature**: Create Profile - `POST`
+- **Feature**: Create Profile - `POST` - `<Sprint2>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -172,7 +172,7 @@ Defining some terminologies used in the user story:
         - When the user clicks on the "Create Profile" button
         - Then the user should see "Your profile has been created"
 
-- **Feature**: Edit Profile - `PUT`
+- **Feature**: Edit Profile - `PUT` - `<Sprint2>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -192,7 +192,7 @@ Defining some terminologies used in the user story:
         - When the user clicks on the "Change Profile" button
         - Then the user should see "Your profile has been changed(updated?)"
 
-- **Feature**: View Other User's Profile - `GET`
+- **Feature**: View Other User's Profile - `GET` - `<Sprint2,3>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -215,7 +215,7 @@ Defining some terminologies used in the user story:
         - Then the user should see the other user’s profile page (consisting of his/her name, major, skill tags, related websites, introduction, evaluation from his/her friends, and skill tags distribution of his/her friends)
 
 ### Friend Request
-- **Feature**: Accept a friend invitation (In-app only) - `POST`
+- **Feature**: Accept a friend invitation (In-app only) - `POST` - `<Sprint3>`
     - Actor
         - (Logged in) User
     - Precondition:
@@ -241,7 +241,7 @@ Defining some terminologies used in the user story:
         - When the user clicks ‘Accept’ Button on a friend request row
         - Then the user should see "You are now friends with {name}" and the graph visualization and friend connections for both users are updated
 
-- **Feature**: Check Friend Requests - `GET`
+- **Feature**: Check Friend Requests - `GET` - `<Sprint3>`
     - Actor
         - (Logged in) User
     - Precondition:
@@ -258,7 +258,7 @@ Defining some terminologies used in the user story:
         - When the user clicks the notification icon in the navigation bar
         - Then the user is shown the list of new friend requests
 
-- **Feature**: Send Friend Request in App - `POST`
+- **Feature**: Send Friend Request in App - `POST` - `<Sprint3>`
     - Actor
         - (Logged in) User
     - Precondition:
@@ -284,7 +284,7 @@ Defining some terminologies used in the user story:
         - When the user clicks "Add friend" Button
         - Then the user should see "Friend request has been sent"
 
-- **Feature**: Copy Friend Request Link - `GET`
+- **Feature**: Copy Friend Request Link - `GET` - `<Sprint3>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -300,7 +300,7 @@ Defining some terminologies used in the user story:
         - When the user clicks the ‘Invite friend’ buttons
         - Then the user is notified that a invite friend link has been copied and that the user should send it to the other person
 
-- **Feature**: Decline Friend Request - `PUT`
+- **Feature**: Decline Friend Request - `PUT` - `<Sprint3>`
     - Actor
         - (Logged in) User
     - Precondition
@@ -318,7 +318,7 @@ Defining some terminologies used in the user story:
         - When the user clicks ‘x’ button of that friend request
         - Then the friend request is deleted and the pending state from the sender is updated(removed)
 
-- **Feature**: Add Friend through Friend Invite - `PUT`
+- **Feature**: Add Friend through Friend Invite - `PUT` - `<Sprint3>`
     - Actor
         - (Logged out) User
     - Precondition:
@@ -345,7 +345,7 @@ Defining some terminologies used in the user story:
         - Then the user is notified that a new friend request has been added through an invite url
 
 ### Manage Friends
-- **Feature**: View my Friends(1-chon, 2-chon) List Sidebar- `GET`
+- **Feature**: View my Friends(1-chon, 2-chon) List Sidebar- `GET` - `<Sprint3>`
     - Actor
         - (Logged in) User
     - Precondition
@@ -362,7 +362,7 @@ Defining some terminologies used in the user story:
         - When the user is in the index page
         - The sidebar and the visual graph is filled with the users friends
 
-- **Feature**: Remove Friend - `DELETE`
+- **Feature**: Remove Friend - `DELETE` - `<Sprint3>`
     - Actor
         - (Logged in) User
     - Precondition:
@@ -389,7 +389,7 @@ Defining some terminologies used in the user story:
         - When the user confirms the action
         - The friend relationship is removed and the friend list is refreshed
 
-- **Feature**: Search Friend with or without pre-provided Tags- `GET`
+- **Feature**: Search Friend with or without pre-provided Tags- `GET` - `<Sprint4>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -408,7 +408,7 @@ Defining some terminologies used in the user story:
         - When the user enters a tag(can be none) and clicks the search button
         - Users that have the tag are listed up
 
-- **Feature**: Designate Quality - `POST`
+- **Feature**: Designate Quality - `POST` - `<Sprint4>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -429,7 +429,7 @@ Defining some terminologies used in the user story:
         - The user is alerted "Evaluation Successful" and the database and the evaluated user’s profile are updated.
 
 ### Chat
-- **Feature**: Start Chat with other Users
+- **Feature**: Start Chat with other Users - `<Sprint4>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -453,7 +453,7 @@ Defining some terminologies used in the user story:
         - When the user clicks on the "Start A Chat" button or clicks on the chat room
         - Then the user is redirected to "Chat Room" page where the user can chat with other user
 
-- **Feature**: Send a message to 1-chon, asking for an introduction to his/her 1-chon
+- **Feature**: Send a message to 1-chon, asking for an introduction to his/her 1-chon - `<Sprint4>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -471,7 +471,7 @@ Defining some terminologies used in the user story:
         - Then the preconfigured message to the "1-chon" is sent.
 
 ### Friend Network Graph
-- **Feature**: View Friend Network Graph- `GET`
+- **Feature**: View Friend Network Graph- `GET` - `<Sprint2,3>`
     - Actor:
         - (Registered & Logged in) User
     - Precondition:
@@ -489,7 +489,7 @@ Defining some terminologies used in the user story:
         - When the user goes to the main page
         - Then the friend network graph is displayed and the user can view specific number of his/her "1-chon"s and "2-chons"
 
-- **Feature**: Expand Friend Network
+- **Feature**: Expand Friend Network - `<Sprint3>`
     - Actor: (Registered & Logged in) User
     - Precondition:
         - User is in the main page
@@ -511,7 +511,7 @@ Defining some terminologies used in the user story:
         - When the user clicks "Expand Network" button in the popup
         - Then the user is shown an "1-chon" centered friend network graph
 
-- **Feature**: Update New Connection and Show on Graph
+- **Feature**: Update New Connection and Show on Graph - `<Sprint3>`
     - Actor:
         - (Registered & Logged in) User
     - Precondition:
