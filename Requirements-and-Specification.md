@@ -17,7 +17,7 @@ You can freely explore the connections by browsing through our pleasing UI that 
 
 Once you discover a competent candidate, reach out to the user using our built-in messenger system that is lean and convenient. Chat with the user, exchange contacts and talk more about recruitment if you are interested.
 
-To fully utilize LinkLink, make sure to manage your connections well. Invite your trusted colleagues to populate the LinkLink ecosystem! Faithfully describe their qualities and traits by selecting appropriate hashtags LinkLink provides, so others can efficiently find someone they are intereseted in.
+To fully utilize LinkLink, make sure to manage your connections well. Invite your trusted colleagues to populate the LinkLink ecosystem! Faithfully describe their qualities and traits by selecting appropriate hashtags LinkLink provides, so others can efficiently find someone they are interested in.
 
 ## ****Customer****
 
@@ -27,7 +27,7 @@ For the purpose of this project, we focus our development for recruiting, for ex
 
 ## ****Competitive Landscape****
 
-There are tons of social networking services each finetuned for their own purposes. For example, Facebook targets users who want to keep up with their everyday friends, while LinkedIn specifically targets users who want to engage with their professional networks for career development. In South Korea, there are some social networking services like Naver Band, which facilitates group communication. In particular, Naver Band is useful since its service is connected to users’ Naver accounts, which are connected to many convenient features provided by Naver.
+There are tons of social networking services each fine-tuned for their own purposes. For example, Facebook targets users who want to keep up with their everyday friends, while LinkedIn specifically targets users who want to engage with their professional networks for career development. In South Korea, there are some social networking services like Naver Band, which facilitates group communication. In particular, Naver Band is useful since its service is connected to users’ Naver accounts, which are connected to many convenient features provided by Naver.
 
 Our product, LinkLink, is different in the sense that we limit the browsing process only to the users that share a mutual connection - that is, one cannot search an arbitrary user. Hence, the connections one user maintains determine the new connections the user will see. Therefore, all users will be motivated to maintain only the most entrusted colleagues. This also leads to another positive side effect - a user is exposed to at most n(n-1) connections, where n is the number of maximum connections a single user can maintain. This functionality separates LinkLink from other social networking services, and will serve as a compact source for reliable networking.
 <p align="center">
@@ -122,7 +122,7 @@ Defining some terminologies used in the user story:
         - Then the user is directed to the forgot account page.
         - The user can click "Find Email" or "Find Password" button.
         - When the user clicks on "Find Email", an input form with "Enter Nickname" pops up, where the user can enter the nickname and click on the "Find Email" button to find the email.
-        - When the user clicks on "Find Password", an text form with "the temporary password has been sent to {email}" pops up and the user can check their email to view the temporary password.
+        - When the user clicks on "Find Password", a text form with "the temporary password has been sent to {email}" pops up and the user can check their email to view the temporary password.
     - Exception:
         - The user inserts an invalid user nickname.
         - Then a prompt with appropriate error message like "Invalid Nickname" should pop up, and the user stays in the Forgot Account page
@@ -223,7 +223,7 @@ Defining some terminologies used in the user story:
         - The user has opened the friend notification list or The friend requester appears in the user’s friend search list
     - Trigger: The user clicks "Accept" button of a friend request
     - Scenario:
-        - A-1) The user sees that there is a new notifcation through the notifcation icon in the navigation bar
+        - A-1) The user sees that there is a new notification through the notification icon in the navigation bar
         - A-2) The user clicks the notification icon
         - A-3) A list of new friend requests are shown in a popup. Each row is consisted of the friend requester’s photo, name and "Accept" button
         - A-4) The user clicks "Accept"
@@ -335,7 +335,7 @@ Defining some terminologies used in the user story:
         - 5) The user is notified that there is a new friend request added by a url
     - Exception:
         - The friend invite url is not valid (=there is no such user - for example the user unregistered)
-        - There is already a friend request bewteen the user and the other useor
+        - There is already a friend request between the user and the other user
         - Response to Exception)
             1. The user is notified that there is no such user 
             2. The user is notified that there is already a friend request between the two users
