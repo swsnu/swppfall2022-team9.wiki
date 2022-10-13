@@ -163,3 +163,57 @@ Fig.1 - Qualitative Analysis of Competing Services
   - Trigger:
   - Scenario:
   - Exception:
+
+- **Feature**: Designate Quality - `POST`
+  - Actor:
+  - Precondition:
+  - Trigger:
+  - Scenario:
+  - Exception:
+
+### Chat
+- **Feature**: Start Chat with other Users
+  - Actor:
+  - Precondition:
+  - Trigger:
+  - Scenario:
+  - Exception:
+
+- **Feature**: Send a message to 1-chon, asking for an introduction to his/her 1-chon
+  - Actor:
+  - Precondition:
+  - Trigger:
+  - Scenario:
+  - Exception:
+
+### Friend Network Graph
+- **Feature**: View Friend Network Graph- `GET`
+  - Actor:
+  - Precondition:
+  - Trigger:
+  - Scenario:
+  - Exception:
+
+- **Feature**: Expand Friend Network
+  - Actor:
+  - Precondition:
+  - Trigger:
+  - Scenario:
+  - Exception:
+
+- **Feature**: Update New Connection and Show on Graph
+  - Actor:
+  - Precondition:
+  - Trigger:
+  - Scenario:
+  - Exception:
+
+## User Interface Requirements
+[link](https://www.figma.com/file/KTmJV1srnfWqEFGf9UE6O6/linklink?node-id=0%3A1)
+<p align="center">
+<img width="641" alt="figma" src="https://user-images.githubusercontent.com/59333353/195509428-4e00e897-f466-4291-a973-2b161290dbaa.png">
+<br>
+<em>
+Fig. 2 - Capture of the Figma page of LinkLink 
+</em>
+</p>
