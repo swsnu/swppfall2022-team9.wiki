@@ -1,8 +1,9 @@
 ## ****Document Revision History****
 
+```
 Rev. 1.0 2022-10-05 - initial version
-Rev. 1.1 2022-10-13 - S
-
+Rev. 1.1 2022-10-13 - Sprint 1 final version
+```
 ## ****Project Abstract****
 
 The process of reaching out and connecting to new connections can be time-consuming and inefficient. For example, for emerging startups of small sizes are especially vulnerable to the risks of recruiting someone that does not fit, or that is underqualified. 
