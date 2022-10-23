@@ -4,4 +4,4 @@ Welcome to swppfall2022-team9 LinkLink wiki!
 [link](https://github.com/swsnu/swppfall2022-team9/wiki/Requirements-and-Specification)
 
 ### 2. Design and Planning
-[link] TODO
+[link](https://github.com/swsnu/swppfall2022-team9/wiki/Design-and-Planning)
