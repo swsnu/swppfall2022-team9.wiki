@@ -269,7 +269,32 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
 
 ### Backend Design
 #### REST API
-(chart)
+
+| Model | API | GET | POST | DELETE | PUT |
+| --- | --- | --- | --- | --- | --- |
+| Auth | /api/auth/signup/ | X | Create new user | X | X |
+|  | /api/auth/login/ | X | Log in | X | X |
+|  | /api/auth/logout/ | Log out | X | X | X |
+| LinkLinkUser | /api/user/ | Get my user info | Create new user | Delete user | Edit my user info |
+|  | /api/user/friendRequestToken/ | Get my friendRequestToken | X | X | X |
+|  | /api/user/onechon/ | Get my 1-chons | Add new 1-chon | Delete existing 1-chon | X |
+|  | /api/user/twochon/ | Get my 2-chons, nested with their corresponding 1-chon | X | X | X |
+|  | /api/user/:userId/ | Get specific user info | X | Delete specific user | Edit specific user info |
+| Profile | /api/profile/ | Get my profile | Create new profile | X | Edit my profile |
+|  | /api/profile/:userId/ | Get selected profile | X | Delete specific profile | Edit specific profile |
+| SkillTag | /api/skills/ | Get all SkillTags | Create new SkillTag | X | X |
+|  | /api/skills/:userId/ | Get skill tags of specific user | X | X | Edit skill tags of specific user |
+| QualityTag | /api/qualities | Get all QualityTags | Create new QualityTag | X | X |
+|  | /api/qualities/:userId | Get quality tags of specified user | X | X | Edit quality tags of specific user |
+| FriendRequest | /api/friendRequest/send/ | X | Send FriendRequest to getterId | X | X |
+|  | /api/friendRequest/respond/ | X | Accept or Decline FriendRequest | X | X |
+|  | /api/friendRequest/ | X | Create new FriendRequest | X | X |
+|  | /api/friendRequest/:friendRequestId | Get specific FriendRequest | X | Delete specific FriendRequest | Edit specific FriendRequest |
+| Chat | /api/chat/ | Get my chat rooms | Create new chatr oom | X | X |
+|  | /api/chat/:chatRoomId/ | Get specific chat room | X | Delete specific chat room | Edit specific chat room |
+| Verify | /api/verify/ | X | Verify registeration token/password reset token | X | X |
+| Find/Reset Account | /api/account/email/ | X | Return email of the post body nickname | X | X |
+|  | /api/account/password/ | X | Verify token for resetting email is created. Send password reset email to the post body email | X | X |
 
 #### Auth
 
