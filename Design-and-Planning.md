@@ -81,10 +81,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     - The registration process is completed
 
 ### Controller
-![image](
 ![linklink controller diagram drawio](https://user-images.githubusercontent.com/37995888/198358123-a474e54a-e27f-4a24-acd1-07fc47071784.png)
-)
-
 ---
 
 ## Design Details
