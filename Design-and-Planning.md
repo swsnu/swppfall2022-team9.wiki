@@ -2,6 +2,7 @@
 
 ```
 Rev. 1.0 2022-10-23 - initial version
+Rev. 1.1 2022-10-28 - Final Version
 ```
 
 ## System Architecture
@@ -11,7 +12,9 @@ Rev. 1.0 2022-10-23 - initial version
 Note that for each class, its unique identifier (primary key) is put in bold, and fields that have foreign key relationships to other classes are put in italics. Also the variable “`n`" denotes the maximum number of one-chon relationships a user can maintain.
 
 ### View
-![image]()
+[views_final.pdf](https://github.com/swsnu/swppfall2022-team9/files/9889432/views_final.pdf)
+
+![views](https://user-images.githubusercontent.com/59333353/198662080-133aa138-2cf4-4f8a-8536-0de93565dda3.png)
 
 - Home(`/`)
     - Show user’s friend network visual graph, composed of “all” 1-chons and “some” 2-chons, with the user at the center.
