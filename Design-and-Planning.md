@@ -408,9 +408,9 @@ Note that in-app searches and accesses are limited to one-chon or two-chon users
 | Sign Up Page | 6h | 2 | 차동주 | Create Home Page |  |
 | Graph Panning / Zooming | 40h | 2 | 김동훈 | Graph Visualization |  |
 | Model Management(testing server) | 4h | 2 | 이정훈 |  |  |
-| Signup & Send Email | 4h | 2 | 이정훈 | | |
+| Signup & Send Email | 4h | 3 | 이정훈 | | |
 | Get Friend | 2h | 3 | 이정훈 | Signup & Send Email  |  |
-| Add Friend | 4h | 3 | 이정훈 |  |  |
+| Add Friend | 4h | 3 | 이정훈 | Get Friend |  |
 | Friend Request Token (api url) | 8h | 3 | 이정훈 | Model Management | Token Verification |
 | Send / Receive Friend Request | 8h | 3 | 이정훈 | Model Management |  |
 | Graph Visualization | 48h | 3 | 차동주, 박재승 | Friend Request | Canvas |
