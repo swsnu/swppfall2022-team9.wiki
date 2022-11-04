@@ -3,6 +3,7 @@
 ```
 Rev. 1.0 2022-10-23 - initial version
 Rev. 1.1 2022-10-28 - Final Version
+Rev. 1.2 2022-11-04 - Modification in diagram and friend request api
 ```
 
 ## System Architecture
