@@ -6,8 +6,8 @@ Rev. 1.1 2022-10-28 - Final Version
 ```
 
 ## System Architecture
-### Model
-![image](https://user-images.githubusercontent.com/74580163/198343521-175cb9bc-29e0-4af8-860f-ad051077f8d8.png)
+### Model]
+![linklink-class diagram drawio](https://user-images.githubusercontent.com/57612141/199860751-fff519e7-a267-472f-b6b2-224a3adbaff0.png)
 
 Note that for each class, its unique identifier (primary key) is put in bold, and fields that have foreign key relationships to other classes are put in italics. Also the variable “`n`" denotes the maximum number of one-chon relationships a user can maintain.
 
