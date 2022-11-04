@@ -289,8 +289,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
 |  | /api/skills/:userId/ | Get skill tags of specific user | X | X | Edit skill tags of specific user |
 | QualityTag | /api/qualities | Get all QualityTags | Create new QualityTag | X | X |
 |  | /api/qualities/:userId | Get quality tags of specified user | X | X | Edit quality tags of specific user |
-| FriendRequest | /api/friendRequest/send/ | X | Send FriendRequest to getterId | X | X |
-|  | /api/friendRequest/ | Get all FriendRequests | Create new FriendRequest | X | Accept or Decline FriendRequest |
+| FriendRequest  | /api/friendRequest/ | Get all FriendRequests | Send FriendRequest to getterId | X | Accept or Decline FriendRequest |
 |  | /api/friendRequest/:friendRequestId | Get specific FriendRequest | X | Delete specific FriendRequest | Edit specific FriendRequest |
 | Chat | /api/chat/ | Get my chat rooms | Create new chatroom | X | X |
 |  | /api/chat/:chatRoomId/ | Get specific chat room | X | Delete specific chat room | Edit specific chat room |
