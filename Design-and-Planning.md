@@ -4,6 +4,7 @@
 Rev. 1.0 2022-10-23 - initial version
 Rev. 1.1 2022-10-28 - Final Version
 Rev. 1.2 2022-11-04 - Modification in diagram and friend request api
+Rev. 1.3 2022-11-05 - Addition of /account page
 ```
 
 ## System Architecture
@@ -28,7 +29,15 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     - Get `name`, `email`, `nickname`, `password`, `passwordConfirm` as input.
     - When `Sign Up` button is clicked with valid input, go to Home page.
 
-- Forgot Account (`/user/forgot`)
+- Account(`/account`)
+    - Get basic user info from server
+    - Show user name, user email and change password button
+
+- Change Password (`/account/password`) - for logged in users
+    - Two input forms: `New Password` and `Confirm Password`
+    - When `Reset Password` button is clicked with valid input, go to Account page(/account).
+
+- Forgot Account (`/account/forgot`)
     - Renders two buttons `Find Email` or `Find Password`
     - When `Find Email` button is clicked, an input form for username shows up along with `Find ID`button.
     - When `Find Password` button is clicked, an input form for email shows up along with `Send Reset Mail` button.
@@ -53,9 +62,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     - An input form which accepts paragraphs, entitled `Introduction`
     - `Change Profile` button which when clicked, updates the user’s profile given that all requested updates are valid
 
-- Change Password (`/profile/:userId/change-pw`)
-    - Two input forms: `New Password` and `Confirm Password`
-    - When `Reset Password` button is clicked with valid input, go to Profile page.
+
 - Evaluate Quality (`/profile/:userId/eval`)
     - An input form that searches through the pre-registered tags are shown to the user.
     - With an empty input, some recommended tags are shown.
