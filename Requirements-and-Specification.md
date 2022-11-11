@@ -198,8 +198,6 @@ Defining some terminologies used in the user story:
         - Given the user filled out the required fields to edit the profile
         - When the user clicks on the "Change Profile" button
         - Then the user should see "Your profile has been changed(updated?)"
-    - Update:
-        - (11/11): Pushed back to `<Sprint4>` as Create Profile page was pushed back.
 
 - **Feature**: View Other User's Profile - `GET` - `<Sprint2,3>`
     - Actor:
