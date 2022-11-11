@@ -3,6 +3,7 @@
 ```
 Rev. 1.0 2022-10-05 - initial version
 Rev. 1.1 2022-10-13 - Sprint 1 final version
+Rev. 2.0 2022-11-11 - Sprint 3 updated version.
 ```
 ## ****Project Abstract****
 
@@ -63,6 +64,8 @@ Defining some terminologies used in the user story:
         - When the user inputs an email address or username already in use, alert the user with appropriate error message like "Username is already taken" and display the sign up page again
         - When the user has not filled out some parts of the form, display an appropriate error message in red color, below the form and stay in the sign up page.
         - When the user does not verify the email and tries to login, display an error message with "You have not yet verified your email address."
+    - Update:
+        - (11/11): Completed.
 
 
 - **Feature**: Sign up with invitation - `POST` - `<Sprint4>`
@@ -108,6 +111,8 @@ Defining some terminologies used in the user story:
             - be redirected to the main page (if already created the user profile)
             - be redirected to the "Create Profile" page (if not created the user profile yet)
         - When the user clicks somewhere other than the login tab, nothing happens
+    - Update:
+        - (11/11): Completed.
 
 - **Feature**: Find Forgotten Email or Password - `GET` - `<Sprint4>`
     - Actor:
@@ -171,8 +176,10 @@ Defining some terminologies used in the user story:
         - Given the user filled out the required fields to create the profile
         - When the user clicks on the "Create Profile" button
         - Then the user should see "Your profile has been created"
+    - Update:
+        - (11/11): Completed in `<Sprint3>`, but to be rolled back due to design changes.
 
-- **Feature**: Edit Profile - `PUT` - `<Sprint2>`
+- **Feature**: Edit Profile - `PUT` - `<Sprint4>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -191,6 +198,8 @@ Defining some terminologies used in the user story:
         - Given the user filled out the required fields to edit the profile
         - When the user clicks on the "Change Profile" button
         - Then the user should see "Your profile has been changed(updated?)"
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>` as Create Profile page was pushed back.
 
 - **Feature**: View Other User's Profile - `GET` - `<Sprint2,3>`
     - Actor:
@@ -213,6 +222,8 @@ Defining some terminologies used in the user story:
         - Given the user clicks on the other user’s profile image
         - When the user clicks on the "See Profile" button
         - Then the user should see the other user’s profile page (consisting of his/her name, major, skill tags, related websites, introduction, evaluation from his/her friends, and skill tags distribution of his/her friends)
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>` as Create Profile page was pushed back.
 
 ### Friend Request
 - **Feature**: Accept a friend invitation (In-app only) - `POST` - `<Sprint3>`
@@ -240,6 +251,8 @@ Defining some terminologies used in the user story:
         - Given that the both the user(requestee) and the other user(requestor) have at least one seat left for another friend
         - When the user clicks ‘Accept’ Button on a friend request row
         - Then the user should see "You are now friends with {name}" and the graph visualization and friend connections for both users are updated
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>` as Check Friend Requests feature was recently completed, and is a dependence on this feature.
 
 - **Feature**: Check Friend Requests - `GET` - `<Sprint3>`
     - Actor
@@ -257,6 +270,8 @@ Defining some terminologies used in the user story:
         - Given that the user has some new friend requests
         - When the user clicks the notification icon in the navigation bar
         - Then the user is shown the list of new friend requests
+    - Update:
+        - (11/11): Completed.
 
 - **Feature**: Send Friend Request in App - `POST` - `<Sprint3>`
     - Actor
@@ -283,6 +298,8 @@ Defining some terminologies used in the user story:
         - Given that the user and the other user is not any "PENDING" friend request status and the user currently does not have 10 friends
         - When the user clicks "Add friend" Button
         - Then the user should see "Friend request has been sent"
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
 
 - **Feature**: Copy Friend Request Link - `GET` - `<Sprint3>`
     - Actor:
@@ -299,6 +316,8 @@ Defining some terminologies used in the user story:
         - Given that the user is in the index page
         - When the user clicks the ‘Invite friend’ buttons
         - Then the user is notified that a invite friend link has been copied and that the user should send it to the other person
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
 
 - **Feature**: Decline Friend Request - `PUT` - `<Sprint3>`
     - Actor
@@ -317,6 +336,8 @@ Defining some terminologies used in the user story:
         - Given that the user has an unaccepted friend request
         - When the user clicks ‘x’ button of that friend request
         - Then the friend request is deleted and the pending state from the sender is updated(removed)
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
 
 - **Feature**: Add Friend through Friend Invite - `PUT` - `<Sprint3>`
     - Actor
@@ -343,6 +364,8 @@ Defining some terminologies used in the user story:
         - Given that the user has no friend relationship with the user and that there is no friend request between the users
         - When the (already registered) user opens a friend invite url
         - Then the user is notified that a new friend request has been added through an invite url
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
 
 ### Manage Friends
 - **Feature**: View my Friends(1-chon, 2-chon) List Sidebar- `GET` - `<Sprint3>`
@@ -361,6 +384,8 @@ Defining some terminologies used in the user story:
         - Given that the user has at least one 1-chon
         - When the user is in the index page
         - The sidebar and the visual graph is filled with the users friends
+    - Update:
+        - (11/11): Completed.
 
 - **Feature**: Remove Friend - `DELETE` - `<Sprint3>`
     - Actor
@@ -388,6 +413,8 @@ Defining some terminologies used in the user story:
         - Then the user is shown a confirm modal whether to really remove the friend
         - When the user confirms the action
         - The friend relationship is removed and the friend list is refreshed
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
 
 - **Feature**: Search Friend with or without pre-provided Tags- `GET` - `<Sprint4>`
     - Actor:
@@ -407,6 +434,8 @@ Defining some terminologies used in the user story:
         - Given the user has some number of "1-chon" and "2-chon" users
         - When the user enters a tag(can be none) and clicks the search button
         - Users that have the tag are listed up
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`: all search & filtering related work to be completed in `<Sprint4>`;
 
 - **Feature**: Designate Quality - `POST` - `<Sprint4>`
     - Actor:
@@ -429,7 +458,7 @@ Defining some terminologies used in the user story:
         - The user is alerted "Evaluation Successful" and the database and the evaluated user’s profile are updated.
 
 ### Chat
-- **Feature**: Start Chat with other Users - `<Sprint4>`
+- **Feature**: Start Chat with other Users - `<Sprint5>`
     - Actor:
         - (Logged in) User
     - Precondition:
@@ -452,6 +481,8 @@ Defining some terminologies used in the user story:
         - Given the user is on other user’s profile page or "Chats" page
         - When the user clicks on the "Start A Chat" button or clicks on the chat room
         - Then the user is redirected to "Chat Room" page where the user can chat with other user
+    - Update:
+        - (11/11): Pushed back to `<Sprint5>`: all chat related work pushed to `<Sprint5>` due to its low priority;
 
 - **Feature**: Send a message to 1-chon, asking for an introduction to his/her 1-chon - `<Sprint4>`
     - Actor:
@@ -469,6 +500,8 @@ Defining some terminologies used in the user story:
         - Given a user has a "1-chon" connection with a user who has at least one "1-chon" connection
         - When the user clicks on the "Ask {"1-chon"} about {"2-chon"}" button
         - Then the preconfigured message to the "1-chon" is sent.
+    - Update:
+        - (11/11): Pushed back to `<Sprint5>`: all chat related work pushed to `<Sprint5>` due to its low priority;
 
 ### Friend Network Graph
 - **Feature**: View Friend Network Graph- `GET` - `<Sprint2,3>`
@@ -488,6 +521,9 @@ Defining some terminologies used in the user story:
         - Given the user has at least one friend
         - When the user goes to the main page
         - Then the friend network graph is displayed and the user can view specific number of his/her "1-chon"s and "2-chons"
+    - Update:
+        - (11/11): Completed.
+
 
 - **Feature**: Expand Friend Network - `<Sprint3>`
     - Actor: (Registered & Logged in) User
@@ -510,6 +546,9 @@ Defining some terminologies used in the user story:
         - Given the user clicks the node of 1-chon on the friend network graph
         - When the user clicks "Expand Network" button in the popup
         - Then the user is shown an "1-chon" centered friend network graph
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`
+
 
 - **Feature**: Update New Connection and Show on Graph - `<Sprint3>`
     - Actor:
@@ -527,6 +566,8 @@ Defining some terminologies used in the user story:
         - Given user has room for new 1-chon connection.
         - When new 1-chon connection is made.
         - Then the new 1-chon connection is visually updated in main page.
+    - Update:
+        - (11/11): Pushed back to `<Sprint4>`
 
 ## User Interface Requirements
 [link](https://www.figma.com/file/KTmJV1srnfWqEFGf9UE6O6/linklink?node-id=0%3A1)
