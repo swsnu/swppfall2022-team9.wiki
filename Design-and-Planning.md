@@ -5,6 +5,7 @@ Rev. 1.0 2022-10-23 - initial version
 Rev. 1.1 2022-10-28 - Final Version
 Rev. 1.2 2022-11-04 - Modification in diagram and friend request api
 Rev. 1.3 2022-11-05 - Addition of /account page
+Rev. 2.0 2022-11-11 - Sprint 3 update
 ```
 
 ## System Architecture
@@ -421,8 +422,8 @@ Note that in-app searches and accesses are limited to one-chon or two-chon users
 | Send / Receive Friend Request | 8h | 3 | 이정훈 | Model Management |  |
 | Graph Visualization | 48h | 3 | 차동주, 박재승 | Friend Request | Canvas |
 | Friend List Sidebar | 5h | 3 | 박재승 | Get Friend |  |
-| Create Profile | 10h | 3 | 박재승 | Upload Image |  |
-| View Profile | 12h | 3 | 박재승 | Create Profile |  |
+| Create Profile | 10h | 3,4 | 박재승, 김동훈 | Upload Image |  |
+| View Profile | 12h | 4 | 박재승, 김동훈| Create Profile |  |
 | Sign In (front+back) | 5h | 3 | 이정훈 | Model Management |  |
 | Remove Friend | 6h | 3 | 이정훈 | Add Friend | Read Write Permission Management |
 | forgot account(front, back) | 10h | 3 | 김동훈 | Sign up, Sign in |  |
@@ -430,7 +431,7 @@ Note that in-app searches and accesses are limited to one-chon or two-chon users
 | Navigation Bar | 6h | 3 | 김동훈 |  |  |
 | Verify Email | 4h | 3 | 이정훈 | Sign up |  |
 | Evaluate Quality Page | 5h | 4 | 박재승 | Create Profile |  |
-| Change Profile | 5h | 4 | 박재승 | Create Profile |  |
+| Change Profile | 5h | 4 | 박재승, 김동훈 | Create Profile |  |
 | Chat (socket) | 12h | 4 | 차동주 | Chat in Django | Chat Backend |
 | send email backend(forgot account, sign up) | 8h | 4 | 김동훈 | Sign up, Forgot account |  |
 | Chat in Django | 12h | 4 | 차동주 | Friend Request |  |
