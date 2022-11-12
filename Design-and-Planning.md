@@ -284,26 +284,279 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
 | Model | API | GET | POST | DELETE | PUT |
 | --- | --- | --- | --- | --- | --- |
 | Auth | /api/auth/signup/ | X | Create new user | X | X |
-|  | /api/auth/login/ | X | Log in | X | X |
-|  | /api/auth/logout/ | Log out | X | X | X |
+|  | /api/auth/signin/ | X | Log in | X | X |
+|  | /api/auth/signout/ | Log out | X | X | X |
+|  | /api/auth/verify/:token/ | X | Verify registeration token/password reset token | X | X |
+|  | /api/csrf_token/ | Get csrf token | X | X | X |
 | LinkLinkUser | /api/user/ | Get my user info | Create new user | Delete user | Edit my user info |
 |  | /api/user/friendRequestToken/ | Get my friendRequestToken | X | X | X |
-|  | /api/user/onechon/ | Get my 1-chons | Add new 1-chon | Delete existing 1-chon | X |
-|  | /api/user/twochon/ | Get my 2-chons, nested with their corresponding 1-chon | X | X | X |
+|  | /api/user/friend/ | Get my friends(both 1-chons and 2-chons)| Add new 1-chon | Delete existing 1-chon | X |
 |  | /api/user/:userId/ | Get specific user info | X | Delete specific user | Edit specific user info |
 | Profile | /api/profile/ | Get my profile | Create new profile | X | Edit my profile |
-|  | /api/profile/:userId/ | Get selected profile | X | Delete specific profile | Edit specific profile |
-| SkillTag | /api/skills/ | Get all SkillTags | Create new SkillTag | X | X |
+|  | /api/profile/:userId/ | Get selected profile| X | Delete specific profile | Edit specific profile |
+| SkillTag | /api/skills/ | Get all SkillTags | X | X | X |
 |  | /api/skills/:userId/ | Get skill tags of specific user | X | X | Edit skill tags of specific user |
-| QualityTag | /api/qualities | Get all QualityTags | Create new QualityTag | X | X |
-|  | /api/qualities/:userId | Get quality tags of specified user | X | X | Edit quality tags of specific user |
-| FriendRequest  | /api/friendRequest/ | Get all FriendRequests | Send FriendRequest to getterId | X | X |
-|  | /api/friendRequest/:friendRequestId | Get specific FriendRequest | X | Delete specific FriendRequest | Accept or Decline FriendRequest |
+| QualityTag | /api/qualities | Get all QualityTags | X | X | X |
+|  | /api/qualities/:userId | Get quality tags of specified user | Create/Edit quality tags of specific user | X | X |
+| FriendRequest | /api/friendRequest/send/ | X | Send FriendRequest to getterId | X | X |
+|  | /api/friendRequest/respond/ | X | Accept or Decline FriendRequest | X | X |
+|  | /api/friendRequest/ | X | Create new FriendRequest | X | X |
+|  | /api/friendRequest/:friendRequestId | Get specific FriendRequest | X | Delete specific FriendRequest | Edit specific FriendRequest |
 | Chat | /api/chat/ | Get my chat rooms | Create new chatroom | X | X |
 |  | /api/chat/:chatRoomId/ | Get specific chat room | X | Delete specific chat room | Edit specific chat room |
-| Verify | /api/verify/ | X | Verify registeration token/password reset token | X | X |
 | Find/Reset Account | /api/account/email/ | X | Return email of the post body nickname | X | X |
-|  | /api/account/password/ | X | Verify token for resetting email is created. Send password reset email to the post body email | X | X |
+|  | /api/account/password/ | X | Verify token for resetting email is created. Send password reset email to the post body email | Authenticated user changes password(new password is sent as body) | X |
+|  | /api/account/password/token | X | X | Unauthenticated user changes password(token and new password is sent as body) | X |
+
++ Update: (Sprint3, 11/12): Update REST API table to sprint 3 updated version.
+
+### Implemented REST API Specification
+
+- GET `/api/csrf_token/`
+    
+    Scenario: Get CSRF Token
+    
+    Status Code Table:
+    
+    | Success | 204 |
+    | --- | --- |
+    | Fail |  |
+    | Exceptions | 405 |
+    
+    Request Body Format: `{}`
+    
+    Successful Response (`status=204`): `{}`
+    + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
+    
+- POST `/api/auth/signup/`
+    
+    Scenario:
+    
+    When user enters (username, password, email, firstname, lastname) and requests signup,
+    
+    1. Create django User object
+    2. Create LinkLinkUser object with emailValidated=False
+    3. Create Verification object
+    4. Send register email to linklinkuser.email_unique
+    
+    Status Code Table:
+    
+    | Success | 201 |
+    | --- | --- |
+    | Fail |  |
+    | Exceptions | 405, 400 |
+    
+    Request Body Format:
+    
+    ```json
+    {
+        "username": "username",
+        "password": "password",
+        "email": "email",
+        "firstname": "firstname",
+        "lastname": "lastname"
+    }
+    ```
+    
+    Successful Response (`status=201`) : `{}`
+    + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
+    
+- POST `/api/auth/signin/`
+    
+    Scenario:
+    
+    When user enters (username, password),
+        1. Validate whether username + password exists
+        2-1. If emailValidated, login & return currentUser body
+        2-2. Else, find register verification token and resend register email
+    
+    Status Code Table:
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail | 401, 401 |
+    | Exceptions | 405, 400 |
+    
+    Request Body Format:
+    
+    ```json
+    {
+        "username": "username",
+        "password": "password"
+    }
+    ```
+    
+    Successful Response(`status=200`) : 
+    
+    ```json
+    {
+        "id": 1,
+        "email": "email",
+        "username": "username",
+        "firstname": "firstname",
+        "lastname": "lastname"
+    }
+    ```
+    
+    Fail (`status=401`): Incorrect username or password.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "incorrect username or password."}
+    ```
+    
+    Fail (`status=401`): not emailValidated. 
+    
+    Fail Response:
+    
+    ```json
+    {"message": "Account {username} exists, but is not validated. A validation email has been resent to {email}."}
+    ```
+    + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
+
+- GET `/api/auth/signout/`
+    
+    Scenario:
+    
+    For a logged in user, sign out the user
+    
+    Status Code Table:
+    
+    | success | 204 |
+    | --- | --- |
+    | fail |  |
+    | exceptions | 405, 401 |
+    
+    Request Body Format: `{}`
+    
+    Successful Response (`status=204`): `{}`
+    + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
+    
+- GET `/api/auth/verify/:token`
+    
+    Scenario:
+    
+    When user clicks link from email,
+        1. Find Verification object with token=token
+        2-1. If Register: check token expire, set user's emailValidated as True
+        2-2. Elif Password: `TODO`
+    
+    Status Code Table:
+    
+    | success | 200 |
+    | --- | --- |
+    | fail | 401 |
+    | exceptions | 405 |
+    
+    Request Body Format: `{}`
+    
+    Successful Response (`status=200`): `{"message":"Successfully verified."}`
+    
+    Fail (`status=401`): token has expired.
+    
+    Fail Response: `{"message":"Token Expired"}`
+    + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
+    
+- GET `/api/user/friend/`
+    
+    Scenario:
+    
+    A dict containing user’s onechon+twochon is returned.
+    
+    Status Code Table:
+    
+    | success | 200 |
+    | --- | --- |
+    | fail |  |
+    | exceptions | 405, 401 |
+    
+    Request Body Format: `{}`
+    
+    Successful Response (`status=200`): a dict containing user’s onechon+twochon.
+    
+    Successful Response Example:
+
+    <img src="https://user-images.githubusercontent.com/37995888/201458853-92430a49-bc32-4693-89b5-f419c18d0d1d.png" width="600">
+    
+    + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
+    
+- POST `/api/profile/`
+    
+    Scenario:
+    
+    When user enters the required information and POST profile,
+    
+    Profile is created
+    
+    Status Code Table:
+    
+    | Success | 201 |
+    | --- | --- |
+    | Fail |  |
+    | Exceptions | 405, 401 |
+    
+    Request Body Format:
+    
+    ```json
+    {
+        "introduction": "long_str",
+        "skillTags": [
+    	    {"name": "str"}, {"name": "str"}, ...
+    	],
+        "educations": [
+    	    {
+    		"school": "str",
+    		"major": "str",
+    		"dateStart": "20xx-xx-xx",
+    		"dateEnd": "20xx-xx-xx"
+    	    },...
+    	],
+        "jobExperiences": [
+    	    {
+    		"company": "str",
+    		"position": "str",
+    		"dateStart": "20xx-xx-xx",
+    		"dateEnd": "20xx-xx-xx"
+    	    },...
+    	],
+        "website": "webUrl",
+    	"imgUrl": "imgUrl"
+    }
+    ```
+    
+    Request Body Format Example:
+    
+    ```json
+    {
+        "introduction": "안녕하세요 박재승입니다.",
+        "skillTags": [
+            {"name": "Frontend"},
+            {"name": "Backend"}
+        ],
+        "educations": [
+            {
+                "school": "서울대학교",
+                "major": "자유전공학부",
+                "dateStart": "2017-03-01",
+                "dateEnd": "2023-02-28"
+            }
+    	],
+        "jobExperiences": [
+            {
+                "company": "랩",
+                "position": "Intern",
+                "dateStart": "2019-06-01",
+                "dateEnd": "2020-06-01"
+            }
+        ],
+        "website": "jaeseung@pr.com",
+        "imgUrl": "jaeseungimage.com"
+    }
+    ```
+    
+    Successful Response (`status=201`) : `{}`
+    + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
 
 #### Auth
 
@@ -416,20 +669,22 @@ Note that in-app searches and accesses are limited to one-chon or two-chon users
 | Graph Panning / Zooming | 40h | 2 | 김동훈 | Graph Visualization |  |
 | Model Management(testing server) | 4h | 2 | 이정훈 |  |  |
 | Signup & Send Email | 4h | 3 | 이정훈 | | |
+| Sign In | 5h | 3 | 이정훈 | Model Management |  |
 | Get Friend | 2h | 3 | 이정훈 | Signup & Send Email  |  |
-| Add Friend | 4h | 3 | 이정훈 | Get Friend |  |
-| Friend Request Token (api url) | 8h | 3 | 이정훈 | Model Management | Token Verification |
-| Send / Receive Friend Request | 8h | 3 | 이정훈 | Model Management |  |
+| Database Init | 8h | 3 | 이정훈 | |  |
+| Create Profile | 10h | 3 | 이정훈 | Database Init |  |
+| Verify Email | 4h | 3 | 이정훈 | Sign up |  |
 | Graph Visualization | 48h | 3 | 차동주, 박재승 | Friend Request | Canvas |
 | Friend List Sidebar | 5h | 3 | 박재승 | Get Friend |  |
 | Create Profile | 10h | 3,4 | 박재승, 김동훈 | Upload Image |  |
 | View Profile | 12h | 4 | 박재승, 김동훈| Create Profile |  |
-| Sign In (front+back) | 5h | 3 | 이정훈 | Model Management |  |
-| Remove Friend | 6h | 3 | 이정훈 | Add Friend | Read Write Permission Management |
 | forgot account(front, back) | 10h | 3 | 김동훈 | Sign up, Sign in |  |
 | Sign In (with friendRequestToken) | 6h | 3 | 김동훈 | Sign up |  |
 | Navigation Bar | 6h | 3 | 김동훈 |  |  |
-| Verify Email | 4h | 3 | 이정훈 | Sign up |  |
+| Add Friend | 4h | 4 | 이정훈 | Get Friend |  |
+| Friend Request Token (api url) | 8h | 4 | 이정훈 | Model Management | Token Verification |
+| Send / Receive Friend Request | 8h | 4 | 이정훈 | Model Management |  |
+| Remove Friend | 6h | 4 | 이정훈 | Add Friend | Read Write Permission Management |
 | Evaluate Quality Page | 5h | 4 | 박재승 | Create Profile |  |
 | Change Profile | 5h | 4 | 박재승, 김동훈 | Create Profile |  |
 | Chat (socket) | 12h | 4 | 차동주 | Chat in Django | Chat Backend |
@@ -437,6 +692,8 @@ Note that in-app searches and accesses are limited to one-chon or two-chon users
 | Chat in Django | 12h | 4 | 차동주 | Friend Request |  |
 | Upload image to server (cloudinary) | 10h | 4 | 김동훈 | Create Profile |  |
 
+
++ Update: (Sprint3, 11/12): Implementation Plan to sprint 3 updated version.
 ---
 
 ## Testing Plan
