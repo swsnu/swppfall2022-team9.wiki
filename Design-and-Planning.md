@@ -1090,10 +1090,11 @@ Note that in-app searches and accesses are limited to one-chon or two-chon users
 | Chat (socket) | 12h | 4 | 차동주 | Chat in Django | Chat Backend |
 | send email backend(forgot account, sign up) | 8h | 4 | 김동훈 | Sign up, Forgot account |  |
 | Chat in Django | 12h | 4 | 차동주 | Friend Request |  |
-| Upload image to server (cloudinary) | 10h | 4 | 김동훈 | Create Profile |  |
+| Upload image to server (cloudinary) | 10h | 4 | 이정훈 | Create Profile |  |
 
 
 + Update: (Sprint3, 11/12): Implementation Plan to sprint 3 updated version.
++ Update: (Sprint4, 11/26): Implementation Plan to sprint 4 updated version.
 ---
 
 ## Testing Plan
