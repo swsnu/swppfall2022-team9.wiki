@@ -948,9 +948,8 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     Request Body Example:
     
     Form data with “profileImage” as key, image file as value.
-    
-    
-    
+    <img src="https://user-images.githubusercontent.com/37995888/204019596-43630985-7ab3-4b78-aa37-50cbf4ccc8bb.png" width="600">
+   
     Response Body Example:
     
     ```json
