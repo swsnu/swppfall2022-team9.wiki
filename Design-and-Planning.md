@@ -290,18 +290,17 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
 |  | /api/csrf_token/ | Get csrf token | X | X | X |
 | LinkLinkUser | /api/user/ | Get my user info | Create new user | Delete user | Edit my user info |
 |  | /api/user/friendRequestToken/ | Get my friendRequestToken | X | X | X |
-|  | /api/user/friend/ | Get my friends(both 1-chons and 2-chons)| Add new 1-chon | Delete existing 1-chon | X |
+|  | /api/user/friend/ | Get my friends(both 1-chons and 2-chons)| X | X | X |
 |  | /api/user/:userId/ | Get specific user info | X | Delete specific user | Edit specific user info |
-| Profile | /api/profile/ | Get my profile | Create new profile | X | Edit my profile |
-|  | /api/profile/:userId/ | Get selected profile| X | Delete specific profile | Edit specific profile |
+| Profile | /api/profile/ | X | X | X | Edit my profile |
+|  | /api/profile/:userId/ | Get selected profile| X | X | X |
 | SkillTag | /api/skills/ | Get all SkillTags | X | X | X |
 |  | /api/skills/:userId/ | Get skill tags of specific user | X | X | Edit skill tags of specific user |
 | QualityTag | /api/qualities | Get all QualityTags | X | X | X |
 |  | /api/qualities/:userId | Get quality tags of specified user | Create/Edit quality tags of specific user | X | X |
-| FriendRequest | /api/friendRequest/send/ | X | Send FriendRequest to getterId | X | X |
-|  | /api/friendRequest/respond/ | X | Accept or Decline FriendRequest | X | X |
-|  | /api/friendRequest/ | X | Create new FriendRequest | X | X |
-|  | /api/friendRequest/:friendRequestId | Get specific FriendRequest | X | Delete specific FriendRequest | Edit specific FriendRequest |
+| FriendRequest | /api/friendRequest/ | Get all my pending FriendRequests | Send FriendRequest | X | X |
+|  | /api/friendRequest/?friendId1=:userId1&friendId2=:userId2/ | Get FriendRequest with friendId1=userId1 and friendId2=userId2 | X | X | X |
+|  | /api/friendRequest/:friendRequestId/ | X | X | X | Edit specific FriendRequest(Accept or Reject) |
 | Chat | /api/chat/ | Get my chat rooms | Create new chatroom | X | X |
 |  | /api/chat/:chatRoomId/ | Get specific chat room | X | Delete specific chat room | Edit specific chat room |
 | Find/Reset Account | /api/account/email/ | X | Return email of the post body nickname | X | X |
@@ -309,6 +308,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
 |  | /api/account/password/token | X | X | Unauthenticated user changes password(token and new password is sent as body) | X |
 
 + Update: (Sprint3, 11/12): Update REST API table to sprint 3 updated version.
++ Update: (Sprint4, 11/26): Update REST API table to sprint 4 updated version.
 
 ### Implemented REST API Specification
 
