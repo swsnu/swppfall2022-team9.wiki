@@ -558,6 +558,399 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     Successful Response (`status=201`) : `{}`
     + Update: (Sprint3, 11/12): Update REST API to sprint 3 updated version.
 
+- PUT `/api/profile/`
+    
+    Scenario: When user enters profile info and puts,
+    1. Find Profile object, if it exists
+    2. Construct new profile object and save
+    
+    Status Code Table:
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail | 404 |
+    | Exceptions | 405 401 |
+    
+    Request Body Format:
+    
+    ```json
+    {
+        "introduction": "안녕하세요 박재승입니다.",
+        "skillTags": [
+            {"name": "Frontend"},
+            {"name": "Backend"}
+        ],
+        "educations": [
+            {
+                "school": "서울대학교",
+                "major": "자유전공학부",
+                "dateStart": "2017-03-01",
+                "dateEnd": "2023-02-28"
+            }
+    	],
+        "jobExperiences": [
+            {
+                "company": "교수님 랩",
+                "position": "Intern",
+                "dateStart": "2019-06-01",
+                "dateEnd": "2020-06-01"
+            }
+        ],
+        "website": "jaeseung@pr.com",
+        "imgUrl": "jaeseungimage.com"
+    }
+    ```
+    
+    Fail(`status=404`): SkillTag Not Found.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "SkillTag {skill_tag} not found."}
+    ```
+    
+    Successful Response Body Example(`status=200`):
+    
+    ```json
+    {
+        "introduction": "안녕하세요 박재승입니다.",
+        "skillTags": [
+            {"name": "Frontend"},
+            {"name": "Backend"}
+        ],
+        "educations": [
+            {
+                "school": "서울대학교",
+                "major": "자유전공학부",
+                "dateStart": "2017-03-01",
+                "dateEnd": "2023-02-28"
+            }
+    	],
+        "jobExperiences": [
+            {
+                "company": "교수님 랩",
+                "position": "Intern",
+                "dateStart": "2019-06-01",
+                "dateEnd": "2020-06-01"
+            }
+        ],
+        "website": "jaeseung@pr.com",
+        "imgUrl": "jaeseungimage.com"
+    }
+    ```
+    
+- GET `/api/profile/:userId/`
+    
+    Scenario: User requests profile of userId
+    
+    Status Code Table:
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail | 404, 403 |
+    | Exceptions | 405, 401 |
+    
+    Request Body Format: `{}`
+    
+    Fail(`status=404`): userId User does not exist.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "userId={userId} not found."}
+    ```
+    
+    Fail(`status=403`): User does not have read permission.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "No read permission for userId={userId}."}
+    ```
+    
+    Response Body Format:
+    
+    ```json
+    {
+        "introduction": "안녕하세요 박재승입니다.",
+        "skillTags": [
+            {"name": "Frontend"},
+            {"name": "Backend"}
+        ],
+    		"qualityTags": [
+    				{"name": "Loyal"},
+    				{"name": "Sincere"}
+    		],
+        "educations": [
+            {
+                "school": "서울대학교",
+                "major": "자유전공학부",
+                "dateStart": "2017-03-01",
+                "dateEnd": "2023-02-28"
+            }
+    	],
+        "jobExperiences": [
+            {
+                "company": "교수님 랩",
+                "position": "Intern",
+                "dateStart": "2019-06-01",
+                "dateEnd": "2020-06-01"
+            }
+        ],
+        "website": "jaeseung@pr.com",
+        "imgUrl": "jaeseungimage.com"
+    }
+    ```
+    
+- GET `/api/friendRequest/`
+    
+    Scenario: Get all my pending FriendRequests
+    
+    Status Code Table:
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail |  |
+    | Exceptions | 405 401 |
+    
+    Request Body Format: `{}`
+    
+    Response Body Format:
+    
+    Note that this is for User=1, and **FriendRequests that** **have User=1 as the both sender AND getter** are returned.
+    
+    ```json
+    {
+    		"friendRequests": [
+    				{
+    						"id": 1,
+    						"senderId": 1,
+    						"getterId": 2,
+    						"status": "Pending",
+    						"senderImgUrl": "https://jaeseung_image.jpg",
+    						"senderName": "박재승"
+    				},
+    				{
+    						"id": 5,
+    						"senderId": 3,
+    						"getterId": 1,
+    						"status": "Pending",
+    						"senderImgUrl": "https://shinhye_image.jpg",
+    						"senderName": "박신혜"
+    				}
+    		]
+    }
+    ```
+    
+- GET `/api/friendRequest?user1Id=${user1Id}&user2Id=${user2Id}/`
+    
+    Scenario: If read permission, Get FriendRequest such that `user1Id=${user1Id}&user2Id=${user2Id}`.
+    
+    Status Code Table:
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail | 403 404 |
+    | Exceptions | 405 401 |
+    
+    Request Body Format: `{}`
+    
+    Fail(`status=403`): The friendRequest requested does not include current user in both user1 and user2.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "No read permission for FriendRequest user1Id={user1Id}, user2Id={user2Id}."}
+    ```
+    
+    Fail(`status=404`): Requested FriendRequest does not exist.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "FriendRequest user1Id={user1Id}, user2Id={user2Id} not found."}
+    ```
+    
+    Successful Response Body Format:
+    
+    ```json
+    {
+    		"id": 1,
+    		"senderId": 1,
+    		"getterId": 2,
+    		"status": "Pending",
+    		"senderImgUrl": "https://jaeseung_image.jpg",
+    		"senderName": "박재승"
+    }
+    ```
+    
+- POST `/api/friendRequest/`
+    
+    Scenario: If there is no FriendRequest, Create FriendRequest to getterId
+    
+    Status Code Table:
+    
+    | Success | 201 |
+    | --- | --- |
+    | Fail | 403 403 |
+    | Exceptions | 405 401 400 |
+    
+    Request Body Format:
+    
+    ```json
+    {
+    	  "getterId": 2
+    }
+    ```
+    
+    Fail(`status=403`): A FriendRequest(regardless of state) already exist between senderId ↔ getterId
+    
+    Fail Response:
+    
+    ```json
+    {"message": "FriendRequest already exists between user1Id={user1Id}, user2Id={user2Id}."}
+    ```
+    
+    Fail(`status=403`): Two users are no longer within twochon relationship.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "Two users are not within twochon."}
+    ```
+    
+    Successful Response Body Format: `{}`
+    
+- PUT `/api/friendRequest/:friendRequestId/`
+    
+    Scenario:
+    
+    1. Get FriendRequest=friendRequestId
+    2. Check write permission of current user
+    3. Change status of FriendRequest
+    
+    Status Code Table
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail | 404 403 403 403 |
+    | Exceptions | 405 401 400 |
+    
+    Request Body Format:
+    
+    ```json
+    {"status": "Accepted"}
+    ```
+    
+    Fail(`status=404`): FriendRequest=friendRequestId not found.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "FriendRequest id={friendRequestId} not found."}
+    ```
+    
+    Status Transition Table
+    
+    | Before \ After | Accepted | Pending | Rejected |
+    | --- | --- | --- | --- |
+    | Accepted | No change | Not allowed | Both |
+    | Pending | Getter | No change | Getter |
+    | Rejected | Not allowed | Both* | No change |
+    
+    No change: No state change, do nothing
+    
+    Illegal: State Change not allowed
+    
+    Getter: Only Getter has write permission
+    
+    Both: Both Sender and Getter have write permission
+    
+    Both*: Both Sender and Getter have write permission, with some additional conditions
+    
+    - New request should reset sender and getter accordingly
+    - New request can be made only if the two LinkLinkUsers are within twochon relationship
+    
+    Fail(`status=403`): Current user does not have the correct write permission or the state transition is not allowed.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "Current user has no write permission for FriendRequest id={friendRequestId}. State Transition: {prev_state}->{new_state}."}
+    ```
+    
+    Fail(`status=403`): State transition is not allowed.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "State Transition: {prev_state}->{new_state} not allowed."}
+    ```
+    
+    Fail(`status=403`): Two users are no longer within twochon relationship.
+    
+    Fail Response:
+    
+    ```json
+    {"message": "Two users are not within twochon."}
+    ```
+    
+    Successful Response Body Format:
+    
+    ```json
+    {
+    		"id": 1,
+    		"senderId": 1,
+    		"getterId": 2,
+    		"status": "Accepted"
+    }
+    ```
+    
+- GET `/api/user/friendRequestToken/`
+    
+    Scenario: Get my FriendRequestToken
+    
+    Status Code Table:
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail |  |
+    | Exceptions | 405 401 |
+    
+    Request Body Format: `{}`
+    
+    Response Body Format:
+    
+    ```json
+    {
+    		"friendRequestToken": "a8098c1a-f86e-11da-bd1a-00112444be1e"
+    }
+    ```
+    
+- POST `/api/profile/uploadImage/`
+    
+    Scenario: Upload input image to cloudinary and return corresponding cloudinary Url
+    
+    Status Code Table:
+    
+    | Success | 200 |
+    | --- | --- |
+    | Fail |  |
+    | Exceptions | 405 401 400 |
+    
+    Request Body Example:
+    
+    Form data with “profileImage” as key, image file as value.
+    
+    ![Untitled](REST%20APIs%20df156a1f10fb4b39bbdeef7b8127bb78/Untitled%201.png)
+    
+    Response Body Example:
+    
+    ```json
+    {"imgUrl": "https://res.cloudinary.com/duyixodey/image/upload/v16326/uwdgew.jpg"}
+    ```
+
+
 #### Auth
 
 Like any other social networking service, LinkLink supports basic Auth(authentication & authorization) functionalities. Most general functionalities such as login, logout, register(signup) are implemented with Django’s auth app, so their design detail can be omitted. Instead, here are some Auth features of LinkLink that are custom implemented.
