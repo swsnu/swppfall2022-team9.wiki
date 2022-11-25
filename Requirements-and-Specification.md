@@ -4,6 +4,7 @@
 Rev. 1.0 2022-10-05 - initial version
 Rev. 1.1 2022-10-13 - Sprint 1 final version
 Rev. 2.0 2022-11-11 - Sprint 3 updated version.
+Rev. 3.0 2022-11-26 - Sprint 4 updated version.
 ```
 ## ****Project Abstract****
 
@@ -198,6 +199,8 @@ Defining some terminologies used in the user story:
         - Given the user filled out the required fields to edit the profile
         - When the user clicks on the "Change Profile" button
         - Then the user should see "Your profile has been changed(updated?)"
+    - Update:
+        - (11/26): Completed.
 
 - **Feature**: View Other User's Profile - `GET` - `<Sprint2,3>`
     - Actor:
@@ -222,6 +225,7 @@ Defining some terminologies used in the user story:
         - Then the user should see the other user’s profile page (consisting of his/her name, major, skill tags, related websites, introduction, evaluation from his/her friends, and skill tags distribution of his/her friends)
     - Update:
         - (11/11): Pushed back to `<Sprint4>` as Create Profile page was pushed back.
+        - (11/26): Completed.
 
 ### Friend Request
 - **Feature**: Accept a friend invitation (In-app only) - `POST` - `<Sprint3>`
@@ -251,6 +255,7 @@ Defining some terminologies used in the user story:
         - Then the user should see "You are now friends with {name}" and the graph visualization and friend connections for both users are updated
     - Update:
         - (11/11): Pushed back to `<Sprint4>` as Check Friend Requests feature was recently completed, and is a dependence on this feature.
+        - (11/26): Completed.
 
 - **Feature**: Check Friend Requests - `GET` - `<Sprint3>`
     - Actor
@@ -298,6 +303,7 @@ Defining some terminologies used in the user story:
         - Then the user should see "Friend request has been sent"
     - Update:
         - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
+        - (11/26): Completed.
 
 - **Feature**: Copy Friend Request Link - `GET` - `<Sprint3>`
     - Actor:
@@ -336,6 +342,7 @@ Defining some terminologies used in the user story:
         - Then the friend request is deleted and the pending state from the sender is updated(removed)
     - Update:
         - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
+        - (11/26) Completed.
 
 - **Feature**: Add Friend through Friend Invite - `PUT` - `<Sprint3>`
     - Actor
@@ -413,6 +420,7 @@ Defining some terminologies used in the user story:
         - The friend relationship is removed and the friend list is refreshed
     - Update:
         - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
+        - (11/26) Completed.
 
 - **Feature**: Search Friend with or without pre-provided Tags- `GET` - `<Sprint4>`
     - Actor:
@@ -434,6 +442,7 @@ Defining some terminologies used in the user story:
         - Users that have the tag are listed up
     - Update:
         - (11/11): Pushed back to `<Sprint4>`: all search & filtering related work to be completed in `<Sprint4>`;
+        - (11/26) Completed.
 
 - **Feature**: Designate Quality - `POST` - `<Sprint4>`
     - Actor:
@@ -454,6 +463,8 @@ Defining some terminologies used in the user story:
         - Given the user has selected at least one of the quality tags
         - When the user selects the "Submit" button
         - The user is alerted "Evaluation Successful" and the database and the evaluated user’s profile are updated.
+    - Update:
+        - (11/26) Completed.
 
 ### Chat
 - **Feature**: Start Chat with other Users - `<Sprint5>`
@@ -546,6 +557,7 @@ Defining some terminologies used in the user story:
         - Then the user is shown an "1-chon" centered friend network graph
     - Update:
         - (11/11): Pushed back to `<Sprint4>`
+        - (11/26) Completed.
 
 
 - **Feature**: Update New Connection and Show on Graph - `<Sprint3>`
@@ -566,6 +578,7 @@ Defining some terminologies used in the user story:
         - Then the new 1-chon connection is visually updated in main page.
     - Update:
         - (11/11): Pushed back to `<Sprint4>`
+        - (11/26) Completed.
 
 ## User Interface Requirements
 [link](https://www.figma.com/file/KTmJV1srnfWqEFGf9UE6O6/linklink?node-id=0%3A1)
