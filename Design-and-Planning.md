@@ -723,24 +723,24 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     
     ```json
     {
-    		"friendRequests": [
-    				{
-    						"id": 1,
-    						"senderId": 1,
-    						"getterId": 2,
-    						"status": "Pending",
-    						"senderImgUrl": "https://jaeseung_image.jpg",
-    						"senderName": "박재승"
-    				},
-    				{
-    						"id": 5,
-    						"senderId": 3,
-    						"getterId": 1,
-    						"status": "Pending",
-    						"senderImgUrl": "https://shinhye_image.jpg",
-    						"senderName": "박신혜"
-    				}
-    		]
+        "friendRequests": [
+    	    {
+    		"id": 1,
+    		"senderId": 1,
+    		"getterId": 2,
+    		"status": "Pending",
+    		"senderImgUrl": "https://jaeseung_image.jpg",
+    		"senderName": "박재승"
+    	    },
+    	    {
+    		"id": 5,
+    		"senderId": 3,
+    		"getterId": 1,
+    		"status": "Pending",
+    		"senderImgUrl": "https://shinhye_image.jpg",
+    		"senderName": "박신혜"
+    	    }
+    	]
     }
     ```
     + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
@@ -778,12 +778,12 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     
     ```json
     {
-    		"id": 1,
-    		"senderId": 1,
-    		"getterId": 2,
-    		"status": "Pending",
-    		"senderImgUrl": "https://jaeseung_image.jpg",
-    		"senderName": "박재승"
+    	"id": 1,
+    	"senderId": 1,
+    	"getterId": 2,
+    	"status": "Pending",
+    	"senderImgUrl": "https://jaeseung_image.jpg",
+    	"senderName": "박재승"
     }
     ```
     + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
@@ -803,7 +803,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     
     ```json
     {
-    	  "getterId": 2
+        "getterId": 2
     }
     ```
     
@@ -904,10 +904,10 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     
     ```json
     {
-    		"id": 1,
-    		"senderId": 1,
-    		"getterId": 2,
-    		"status": "Accepted"
+    	"id": 1,
+    	"senderId": 1,
+    	"getterId": 2,
+    	"status": "Accepted"
     }
     ```
     + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
@@ -929,7 +929,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     
     ```json
     {
-    		"friendRequestToken": "a8098c1a-f86e-11da-bd1a-00112444be1e"
+    	"friendRequestToken": "a8098c1a-f86e-11da-bd1a-00112444be1e"
     }
     ```
     + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
@@ -949,7 +949,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     
     Form data with “profileImage” as key, image file as value.
     
-    ![Untitled](REST%20APIs%20df156a1f10fb4b39bbdeef7b8127bb78/Untitled%201.png)
+    
     
     Response Body Example:
     
