@@ -6,6 +6,7 @@ Rev. 1.1 2022-10-28 - Final Version
 Rev. 1.2 2022-11-04 - Modification in diagram and friend request api
 Rev. 1.3 2022-11-05 - Addition of /account page
 Rev. 2.0 2022-11-11 - Sprint 3 update
+Rev. 3.0 2022-11-26 - Sprint 4 update
 ```
 
 ## System Architecture
