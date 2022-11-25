@@ -638,6 +638,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
         "imgUrl": "jaeseungimage.com"
     }
     ```
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
     
 - GET `/api/profile/:userId/`
     
@@ -701,6 +702,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
         "imgUrl": "jaeseungimage.com"
     }
     ```
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
     
 - GET `/api/friendRequest/`
     
@@ -741,6 +743,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     		]
     }
     ```
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
     
 - GET `/api/friendRequest?user1Id=${user1Id}&user2Id=${user2Id}/`
     
@@ -783,6 +786,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     		"senderName": "박재승"
     }
     ```
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
     
 - POST `/api/friendRequest/`
     
@@ -820,6 +824,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     ```
     
     Successful Response Body Format: `{}`
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
     
 - PUT `/api/friendRequest/:friendRequestId/`
     
@@ -905,6 +910,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     		"status": "Accepted"
     }
     ```
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
     
 - GET `/api/user/friendRequestToken/`
     
@@ -926,6 +932,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     		"friendRequestToken": "a8098c1a-f86e-11da-bd1a-00112444be1e"
     }
     ```
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
     
 - POST `/api/profile/uploadImage/`
     
@@ -949,6 +956,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     ```json
     {"imgUrl": "https://res.cloudinary.com/duyixodey/image/upload/v16326/uwdgew.jpg"}
     ```
+    + Update: (Sprint4, 11/26): Update REST API to sprint 4 updated version.
 
 
 #### Auth
