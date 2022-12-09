@@ -5,6 +5,7 @@ Rev. 1.0 2022-10-05 - initial version
 Rev. 1.1 2022-10-13 - Sprint 1 final version
 Rev. 2.0 2022-11-11 - Sprint 3 updated version.
 Rev. 3.0 2022-11-26 - Sprint 4 updated version.
+Rev. 4.0 2022-12-08 - Sprint 5 updated version (final version).
 ```
 ## ****Project Abstract****
 
@@ -89,6 +90,8 @@ Defining some terminologies used in the user story:
         - When the user has not filled out some parts of the form, display an appropriate error message in red color, below the form and stay in the sign up page.
         - When the user does not verify the email and tries to login, display an error message with "You have not yet verified your email address."
         - When the user who invited the user has maximum number of connections, alert the user "The user has reached maximum number of connections"
+    - Update:
+        - (12/09) Completed.
 
 - **Feature**: Login - `POST` - `<Sprint2>`
     - Actor:
@@ -136,6 +139,9 @@ Defining some terminologies used in the user story:
         - Given the user has entered a valid username
         - When the user clicks on the "Find ID" or "Find Password" button, respectively,
         - Then the user should either see the ID(email) or receive an email containing the temporary password, respectively.
+    - Update:
+        - (12/09) Completed.
+
 
 - **Feature**: Reset Password - `POST` - `<Sprint4>`
     - Actor:
@@ -157,6 +163,9 @@ Defining some terminologies used in the user story:
         - Given the user has inputted correct previous password AND consistent new passwords
         - The user clicks "Change password" button
         - Then the password is updated and the user is redirected to the main page
+    - Update:
+        - (12/09) Completed.
+
 
 ### Profile
 - **Feature**: Create Profile - `POST` - `<Sprint2>`
@@ -179,6 +188,7 @@ Defining some terminologies used in the user story:
         - Then the user should see "Your profile has been created"
     - Update:
         - (11/11): Completed in `<Sprint3>`, but to be rolled back due to design changes.
+        - (12/09): Completed.
 
 - **Feature**: Edit Profile - `PUT` - `<Sprint4>`
     - Actor:
@@ -322,6 +332,7 @@ Defining some terminologies used in the user story:
         - Then the user is notified that a invite friend link has been copied and that the user should send it to the other person
     - Update:
         - (11/11): Pushed back to `<Sprint4>`: all friend request related work to be completed in `<Sprint4>`;
+        - (12/09): Completed.
 
 - **Feature**: Decline Friend Request - `PUT` - `<Sprint3>`
     - Actor
