@@ -85,7 +85,7 @@ Note that for each class, its unique identifier (primary key) is put in bold, an
     - Show chat rooms in which I participate.
     - When click a chat room, go to corresponding Chat Room page.
 
-- Chat Room (`/chat/:chatLogId`)
+- Chat Room (`/chat/:chatRoomName`)
     - Show the chat logs of the chat room.
     - When `Send` button is clicked with non-empty message input, send a message.
 
